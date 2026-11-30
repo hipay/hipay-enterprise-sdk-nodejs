@@ -7,7 +7,7 @@ const PAYMENT_CONFIG_DIR = path.join(__dirname, '..', 'PaymentConfigFiles');
 /**
  * The catalog shipped with this SDK: payment mean code -> absolute path of its config file.
  * Built once, from the files actually present, so that no path is ever assembled from caller
- * input. A code is looked up in this map, never concatenated onto a directory (PI-6691).
+ * input. A code is looked up in this map, never concatenated onto a directory.
  *
  * @type {Map<String, String>}
  */
@@ -47,7 +47,7 @@ class PaymentMeanAdditionalFields {
 
     get sdkClass() {
         // Resolved among the classes this SDK exports, so a relative path or a traversal in
-        // `sdkClass` can no longer reach `require()` (PI-6691). Required here rather than at
+        // `sdkClass` can no longer reach `require()`. Required here rather than at
         // module load to keep the lookup lazy, as it was before.
         const paymentMethods = require('../Gateway/Request/PaymentMethod');
 
@@ -355,7 +355,7 @@ class PaymentMean {
      */
     static getPaymentMean(paymentMeanCode) {
         // Only a code shipped in the catalog is accepted, and only its stored path is required:
-        // a value such as `../../something` is simply not a key of the map (PI-6691).
+        // a value such as `../../something` is simply not a key of the map.
         if (typeof paymentMeanCode !== 'string' || !PAYMENT_CONFIG_FILES.has(paymentMeanCode)) {
             return null;
         }
