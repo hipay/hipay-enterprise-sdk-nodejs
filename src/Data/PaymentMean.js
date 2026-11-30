@@ -1,5 +1,22 @@
 'use strict';
 const fs = require('fs');
+const path = require('path');
+
+const PAYMENT_CONFIG_DIR = path.join(__dirname, '..', 'PaymentConfigFiles');
+
+/**
+ * The catalog shipped with this SDK: payment mean code -> absolute path of its config file.
+ * Built once, from the files actually present, so that no path is ever assembled from caller
+ * input. A code is looked up in this map, never concatenated onto a directory (PI-6691).
+ *
+ * @type {Map<String, String>}
+ */
+const PAYMENT_CONFIG_FILES = new Map(
+    fs
+        .readdirSync(PAYMENT_CONFIG_DIR)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => [path.basename(file, '.json'), path.join(PAYMENT_CONFIG_DIR, file)])
+);
 
 class PaymentMeanAdditionalFields {
     /**
@@ -29,7 +46,17 @@ class PaymentMeanAdditionalFields {
     }
 
     get sdkClass() {
-        return require(`../Gateway/Request/PaymentMethod/${this._sdkClass}`);
+        // Resolved among the classes this SDK exports, so a relative path or a traversal in
+        // `sdkClass` can no longer reach `require()` (PI-6691). Required here rather than at
+        // module load to keep the lookup lazy, as it was before.
+        const paymentMethods = require('../Gateway/Request/PaymentMethod');
+
+        if (typeof this._sdkClass !== 'string' || !Object.prototype.hasOwnProperty.call(paymentMethods, this._sdkClass)) {
+            // An unknown name throws, as it did before when the module could not be found.
+            throw new Error(`Unknown payment method class: ${String(this._sdkClass)}`);
+        }
+
+        return paymentMethods[this._sdkClass];
     }
 
     get formFields() {
@@ -55,8 +82,6 @@ class PaymentMeanAdditionalFields {
  * The collection of all payment means handled by this SDK
  */
 class PaymentMean {
-    static _PAYMENT_CONFIG_FILE_PATH = `${__dirname}/../PaymentConfigFiles/`;
-
     /**
      * The technical code of the payment mean
      * @type {String}
@@ -329,8 +354,14 @@ class PaymentMean {
      * @returns {PaymentMean|null}
      */
     static getPaymentMean(paymentMeanCode) {
+        // Only a code shipped in the catalog is accepted, and only its stored path is required:
+        // a value such as `../../something` is simply not a key of the map (PI-6691).
+        if (typeof paymentMeanCode !== 'string' || !PAYMENT_CONFIG_FILES.has(paymentMeanCode)) {
+            return null;
+        }
+
         try {
-            const paymentMeanData = require(`${this._PAYMENT_CONFIG_FILE_PATH + paymentMeanCode}.json`);
+            const paymentMeanData = require(PAYMENT_CONFIG_FILES.get(paymentMeanCode));
 
             return new PaymentMean(paymentMeanData);
         } catch (e) {
@@ -355,12 +386,10 @@ class PaymentMean {
 
     static _getPaymentMeansData() {
         const allData = [];
-        const allFiles = fs.readdirSync(this._PAYMENT_CONFIG_FILE_PATH);
 
-        for (let file of allFiles) {
-            if (file.endsWith('.json')) {
-                allData.push(require(this._PAYMENT_CONFIG_FILE_PATH + file));
-            }
+        // Same map as getPaymentMean, so the catalog has a single source.
+        for (const filePath of PAYMENT_CONFIG_FILES.values()) {
+            allData.push(require(filePath));
         }
 
         return allData;

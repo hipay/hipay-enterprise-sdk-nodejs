@@ -1,6 +1,8 @@
 # Changelog
 
-## UNRELEASED
+## 1.7.1
+
+- **fix** : Payment mean configurations and SDK classes are now resolved from the catalog shipped with the SDK
 
 ## 1.7.0
 
