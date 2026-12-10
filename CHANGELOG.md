@@ -3,6 +3,7 @@
 ## UNRELEASED
 
 - **add** : Add Wero payment product
+- **add** : Add Twint payment product
 
 ## 1.7.0
 
