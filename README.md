@@ -21,6 +21,15 @@ Read the **[project documentation][doc-home]** for comprehensive information abo
 - Credit card API mode
 - Hosted mode
 
+## Development
+
+The package lives in `src/`. From this directory:
+
+- `npm test` — Run all the tests
+- `npm run test:unit` — Run the unit tests, as in the CI
+- `npm run lint` — Check the code with ESLint
+- `npm run lint:fix` — Fix the ESLint issues that can be fixed automatically
+
 ## License
 
 The **HiPay Enterprise SDK for NodeJS** is available under the **Apache 2.0 License**. Check out the [license file][project-license] for more information.
