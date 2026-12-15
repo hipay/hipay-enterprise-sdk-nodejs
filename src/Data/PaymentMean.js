@@ -1,6 +1,6 @@
 'use strict';
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const PAYMENT_CONFIG_DIR = path.join(__dirname, '..', 'PaymentConfigFiles');
 
@@ -51,7 +51,7 @@ class PaymentMeanAdditionalFields {
         // module load to keep the lookup lazy, as it was before.
         const paymentMethods = require('../Gateway/Request/PaymentMethod');
 
-        if (typeof this._sdkClass !== 'string' || !Object.prototype.hasOwnProperty.call(paymentMethods, this._sdkClass)) {
+        if (typeof this._sdkClass !== 'string' || !Object.hasOwn(paymentMethods, this._sdkClass)) {
             // An unknown name throws, as it did before when the module could not be found.
             throw new Error(`Unknown payment method class: ${String(this._sdkClass)}`);
         }
