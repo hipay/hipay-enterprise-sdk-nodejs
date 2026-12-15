@@ -354,8 +354,6 @@ class PaymentMean {
      * @returns {PaymentMean|null}
      */
     static getPaymentMean(paymentMeanCode) {
-        // Only a code shipped in the catalog is accepted, and only its stored path is required:
-        // a value such as `../../something` is simply not a key of the map.
         if (typeof paymentMeanCode !== 'string' || !PAYMENT_CONFIG_FILES.has(paymentMeanCode)) {
             return null;
         }
@@ -385,14 +383,7 @@ class PaymentMean {
     }
 
     static _getPaymentMeansData() {
-        const allData = [];
-
-        // Same map as getPaymentMean, so the catalog has a single source.
-        for (const filePath of PAYMENT_CONFIG_FILES.values()) {
-            allData.push(require(filePath));
-        }
-
-        return allData;
+       return Array.from(PAYMENT_CONFIG_FILES.values(), (filePath) => require(filePath));
     }
 
     /**
