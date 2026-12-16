@@ -20,31 +20,31 @@ class AvailablePaymentProduct extends AbstractResponsePart {
 
         super(values);
 
-        if (Object.prototype.hasOwnProperty.call(values, 'id')) {
+        if (Object.hasOwn(values, 'id')) {
             this.id = values.id;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'code')) {
+        if (Object.hasOwn(values, 'code')) {
             this.code = values.code;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'description')) {
+        if (Object.hasOwn(values, 'description')) {
             this.description = values.description;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'customerDescription')) {
+        if (Object.hasOwn(values, 'customerDescription')) {
             this.customerDescription = values.customerDescription;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'paymentProductCategoryCode')) {
+        if (Object.hasOwn(values, 'paymentProductCategoryCode')) {
             this.paymentProductCategoryCode = values.paymentProductCategoryCode;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'tokenizable')) {
+        if (Object.hasOwn(values, 'tokenizable')) {
             this.tokenizable = values.tokenizable;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'options')) {
+        if (Object.hasOwn(values, 'options')) {
             this.options = values.options;
         }
     }

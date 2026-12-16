@@ -383,7 +383,7 @@ class PaymentMean {
     }
 
     static _getPaymentMeansData() {
-       return Array.from(PAYMENT_CONFIG_FILES.values(), (filePath) => require(filePath));
+        return Array.from(PAYMENT_CONFIG_FILES.values(), (filePath) => require(filePath));
     }
 
     /**

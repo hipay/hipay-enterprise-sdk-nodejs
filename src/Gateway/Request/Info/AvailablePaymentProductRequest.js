@@ -22,31 +22,31 @@ class AvailablePaymentProductRequest extends AbstractRequestPart {
             values = {};
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'operation')) {
+        if (Object.hasOwn(values, 'operation')) {
             this.operation = values.operation;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'payment_product')) {
+        if (Object.hasOwn(values, 'payment_product')) {
             this.payment_product = values.payment_product;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'eci')) {
+        if (Object.hasOwn(values, 'eci')) {
             this.eci = values.eci;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'with_options')) {
+        if (Object.hasOwn(values, 'with_options')) {
             this.with_options = values.with_options;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'customer_country')) {
+        if (Object.hasOwn(values, 'customer_country')) {
             this.customer_country = values.customer_country;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'currency')) {
+        if (Object.hasOwn(values, 'currency')) {
             this.currency = values.currency;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'payment_product_category')) {
+        if (Object.hasOwn(values, 'payment_product_category')) {
             this.payment_product_category = values.payment_product_category;
         }
     }

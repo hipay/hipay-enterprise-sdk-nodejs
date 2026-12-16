@@ -22,31 +22,31 @@ class SettlementListRequest extends AbstractRequestPart {
             values = {};
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'amount')) {
+        if (Object.hasOwn(values, 'amount')) {
             this.amount = values.amount;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'currency')) {
+        if (Object.hasOwn(values, 'currency')) {
             this.currency = values.currency;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'dateFrom')) {
+        if (Object.hasOwn(values, 'dateFrom')) {
             this.dateFrom = values.dateFrom;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'dateTo')) {
+        if (Object.hasOwn(values, 'dateTo')) {
             this.dateTo = values.dateTo;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'sort')) {
+        if (Object.hasOwn(values, 'sort')) {
             this.sort = values.sort;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'page')) {
+        if (Object.hasOwn(values, 'page')) {
             this.page = values.page;
         }
 
-        if (Object.prototype.hasOwnProperty.call(values, 'perPage')) {
+        if (Object.hasOwn(values, 'perPage')) {
             this.perPage = values.perPage;
         }
     }
